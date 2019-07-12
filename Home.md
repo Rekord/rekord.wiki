@@ -11,7 +11,34 @@ The following ramblings are for the next version of Rekord.
 - Stream = a query which defines a live sequential stream that can have new records added, and more can be added to past
 - Source/StoreFactory = 
 
+
+View { name, live?, fields, relationships }
+
 ```typescript
-session.load(new Task(), ids, store)
+db.session()
+db.transaction()
+db.atomic(async (txn) => ...)
+
+task = Task.load(session, ids)
+
+session.parent // parent session, 
+session.get() // cached instance, look at parent if exists
+session.load(task, ids, [view])
 session.save(task)
+session.create(task)
+session.update(task)
+session.remove(task)
+session.query(params)
+session.stream(params)
+session.child()
+session.transaction()
+session.destroy() // clean up
+
+txn.load(task, ids, [view])
+txn.save(task)
+txn.create(task)
+txn.update(task)
+txn.remove(task)
+
+
 ```
